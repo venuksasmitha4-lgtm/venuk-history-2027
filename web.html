@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>වෙනුක් සස්මිත | 2027 ඉතිහාසය උපකාරක පන්ති</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Sinhala:wght@400;600;700;900&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0f172a;
+            --secondary-dark: #1e293b;
+            --gold-main: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dark: #aa820a;
+            --bg-cream: #fdfbf7;
+            --text-dark: #1f2937;
+            --text-muted: #4b5563;
+            --whatsapp-green: #25D366;
+            --whatsapp-dark: #128C7E;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.92)), 
+                        url('https://images.unsplash.com/photo-1588598198321-9735fd52455b?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            color: #fff;
+            padding: 60px 20px 80px;
+            border-bottom: 5px solid var(--gold-main);
+            overflow: hidden;
+        }
+
+        .hero-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1 1 550px;
+            text-align: left;
+            min-width: 0;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #b8860b, #d4af37);
+            color: #0f172a;
+            font-weight: 700;
+            padding: 7px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .hero-slogan {
+            font-family: 'Noto Serif Sinhala', serif;
+            font-size: 40px;
+            font-weight: 900;
+            color: var(--gold-main);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            margin-bottom: 14px;
+            line-height: 1.3;
+        }
+
+        .hero-teacher {
+            font-family: 'Noto Serif Sinhala', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .hero-qual {
+            font-size: 18px;
+            color: var(--gold-light);
+            font-weight: 500;
+            letter-spacing: 0.8px;
+            margin-bottom: 20px;
+        }
+
+        /* තිරය හරහා ආකර්ෂණීයව ගමන් කරන ඡේදය පමණක් */
+        .marquee-box {
+            position: relative;
+            width: 100%;
+            max-width: 660px;
+            overflow: hidden;
+            padding: 12px 18px;
+            border-radius: 14px;
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.14), rgba(243, 229, 171, 0.08), rgba(212, 175, 55, 0.14));
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 0 14px rgba(212, 175, 55, 0.15);
+        }
+
+        .marquee-box::before,
+        .marquee-box::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 48px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .marquee-box::before {
+            left: 0;
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.95), transparent);
+        }
+
+        .marquee-box::after {
+            right: 0;
+            background: linear-gradient(to left, rgba(15, 23, 42, 0.95), transparent);
+        }
+
+        .marquee-track {
+            display: inline-block;
+            white-space: nowrap;
+            padding-left: 100%;
+            animation: slideAcrossScreen 18s linear infinite;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gold-light);
+            text-shadow: 0 0 12px rgba(212, 175, 55, 0.45);
+        }
+
+        .marquee-box:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes slideAcrossScreen {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* ගුරුවරයාගේ ඡායාරූප රාමුව */
+        .hero-image-wrapper {
+            flex: 0 0 290px;
+            display: flex;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .profile-frame {
+            width: 270px;
+            height: 310px;
+            border-radius: 20px;
+            padding: 6px;
+            background: linear-gradient(135deg, var(--gold-main), var(--gold-light), var(--gold-dark));
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .profile-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 15px;
+            display: block;
+            background-color: #1e293b;
+        }
+
+        /* ප්‍රධාන අන්තර්ගත කොටස */
+        .container {
+            max-width: 1100px;
+            margin: -35px auto 50px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .schedule-panel {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 35px 28px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid var(--gold-main);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .section-title h2 {
+            font-family: 'Noto Serif Sinhala', serif;
+            font-size: 28px;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .helper-note {
+            display: inline-block;
+            margin-top: 8px;
+            background: #fef9e7;
+            color: var(--gold-dark);
+            border: 1px solid #f4e1a1;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--primary-dark);
+            background: transparent;
+            color: var(--primary-dark);
+            border-radius: 30px;
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-dark);
+            color: var(--gold-light);
+            border-color: var(--gold-main);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 22px;
+        }
+
+        .class-card {
+            background: var(--bg-cream);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .class-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(15, 23, 42, 0.12);
+            border-color: var(--gold-main);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary-dark));
+            color: #fff;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--gold-main);
+        }
+
+        .card-header h3 {
+            font-size: 20px;
+            color: var(--gold-light);
+        }
+
+        .day-badge {
+            background: var(--gold-main);
+            color: var(--primary-dark);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .info-icon {
+            font-size: 18px;
+            margin-right: 10px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-right: 6px;
+        }
+
+        .price-tag {
+            display: none;
+            margin-top: 15px;
+            padding: 14px;
+            background: #fef9e7;
+            border: 2px dashed var(--gold-dark);
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 16px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .price-tag span {
+            color: var(--gold-dark);
+            font-size: 22px;
+            display: block;
+            margin-top: 4px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .whatsapp-section {
+            margin-top: 40px;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #fff;
+            border-radius: 16px;
+            padding: 35px 25px;
+            text-align: center;
+            border: 2px solid var(--gold-main);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+        }
+
+        .whatsapp-section h3 {
+            font-family: 'Noto Serif Sinhala', serif;
+            color: var(--gold-main);
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .whatsapp-section p {
+            font-size: 16px;
+            color: #f1f5f9;
+            max-width: 700px;
+            margin: 0 auto 22px;
+            line-height: 1.8;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--whatsapp-green);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 700;
+            padding: 14px 28px;
+            border-radius: 50px;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            background: var(--whatsapp-dark);
+            transform: translateY(-3px);
+        }
+
+        .gallery-section {
+            margin-top: 45px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 175px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid #e5e7eb;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(15, 23, 42, 0.9));
+            color: var(--gold-light);
+            padding: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        footer {
+            background: var(--primary-dark);
+            color: #e2e8f0;
+            text-align: center;
+            padding: 35px 20px;
+            border-top: 4px solid var(--gold-main);
+            margin-top: 50px;
+        }
+
+        footer .footer-title {
+            font-family: 'Noto Serif Sinhala', serif;
+            color: var(--gold-main);
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        footer p {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 768px) {
+            .hero-text {
+                text-align: center;
+            }
+            .marquee-box {
+                margin: 0 auto;
+            }
+            .hero-slogan {
+                font-size: 30px;
+            }
+            .hero-teacher {
+                font-size: 25px;
+            }
+            .profile-frame {
+                width: 220px;
+                height: 260px;
+            }
+            .schedule-panel {
+                padding: 25px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Banner -->
+    <header class="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <div class="hero-badge">✨ 2027 වර්ෂය සඳහා නව පන්ති ආරම්භය | 6 - 11 ශ්‍රේණි</div>
+                <h1 class="hero-slogan">"ඉතිහාසයට උරුම වූ අනාගත රන් අකුර"</h1>
+                <h2 class="hero-teacher">වෙනුක් සස්මිත</h2>
+                <p class="hero-qual">BA.Hons (UG) University of Kelaniya</p>
+
+                <!-- තිරය හරහා ගමන් කරන ඡේදය පමණක් -->
+                <div class="marquee-box" aria-label="පන්ති හැඳින්වීම">
+                    <p class="marquee-track">
+                        2027 වර්ෂය සඳහා 6 ශ්‍රේණියේ සිට 11 ශ්‍රේණිය (සා/පෙළ) දක්වා ඉතිහාසය විෂය රසවත්ව, නිවැරදි සිතියම් හා විභාග ඉලක්කගත ක්‍රමවේදයන් සමඟින් විශිෂ්ට ප්‍රතිඵලයක් කරා පියවර තබන්න.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- ඔබගේ ඡායාරූපය -->
+            <div class="hero-image-wrapper">
+                <div class="profile-frame">
+                    <img src="venuk.jpg" alt="වෙනුක් සස්මිත">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- කාලසටහන් කොටස -->
+        <section class="schedule-panel">
+            <div class="section-title">
+                <h2>2027 පන්ති පැවැත්වෙන කාලසටහන</h2>
+                <p>ඔබට අදාළ ශ්‍රේණිය පහත බොත්තම්වලින් තෝරන්න</p>
+                <div class="helper-note">💡 දිනකට ගෙවිය යුතු පන්ති ගාස්තුව බලා ගැනීමට අදාළ ශ්‍රේණිය තෝරන්න</div>
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterGrades('all', this)">සියලුම ශ්‍රේණි</button>
+                <button class="filter-btn" onclick="filterGrades('grade6', this)">6 ශ්‍රේණිය</button>
+                <button class="filter-btn" onclick="filterGrades('grade7', this)">7 ශ්‍රේණිය</button>
+                <button class="filter-btn" onclick="filterGrades('grade8', this)">8 ශ්‍රේණිය</button>
+                <button class="filter-btn" onclick="filterGrades('grade9', this)">9 ශ්‍රේණිය</button>
+                <button class="filter-btn" onclick="filterGrades('grade10', this)">10 ශ්‍රේණිය</button>
+                <button class="filter-btn" onclick="filterGrades('grade11', this)">11 ශ්‍රේණිය</button>
+            </div>
+
+            <div class="cards-grid" id="classesGrid">
+                
+                <div class="class-card" data-grade="grade6">
+                    <div class="card-header">
+                        <h3>6 ශ්‍රේණිය</h3>
+                        <span class="day-badge">සෙනසුරාදා</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-row">
+                            <span class="info-icon">📚</span>
+                            <span class="info-label">විෂය:</span> ඉතිහාසය
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">📅</span>
+                            <span class="info-label">දිනය:</span> සෙනසුරාදා
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">⏰</span>
+                            <span class="info-label">වේලාව:</span> පෙ.ව 8.00 - 10.00
+                        </div>
+                        <div class="price-tag">දිනකට පන්ති ගාස්තුව: <span>රු. 300</span></div>
+                    </div>
+                </div>
+
+                <div class="class-card" data-grade="grade7">
+                    <div class="card-header">
+                        <h3>7 ශ්‍රේණිය</h3>
+                        <span class="day-badge">සෙනසුරාදා</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-row">
+                            <span class="info-icon">📚</span>
+                            <span class="info-label">විෂය:</span> ඉතිහාසය
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">📅</span>
+                            <span class="info-label">දිනය:</span> සෙනසුරාදා
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">⏰</span>
+                            <span class="info-label">වේලාව:</span> පෙ.ව 10.00 - 12.00
+                        </div>
+                        <div class="price-tag">දිනකට පන්ති ගාස්තුව: <span>රු. 300</span></div>
+                    </div>
+                </div>
+
+                <div class="class-card" data-grade="grade8">
+                    <div class="card-header">
+                        <h3>8 ශ්‍රේණිය</h3>
+                        <span class="day-badge">සෙනසුරාදා</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-row">
+                            <span class="info-icon">📚</span>
+                            <span class="info-label">විෂය:</span> ඉතිහාසය
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">📅</span>
+                            <span class="info-label">දිනය:</span> සෙනසුරාදා
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">⏰</span>
+                            <span class="info-label">වේලාව:</span> ප.ව 1.00 - 3.00
+                        </div>
+                        <div class="price-tag">දිනකට පන්ති ගාස්තුව: <span>රු. 300</span></div>
+                    </div>
+                </div>
+
+                <div class="class-card" data-grade="grade9">
+                    <div class="card-header">
+                        <h3>9 ශ්‍රේණිය</h3>
+                        <span class="day-badge">සෙනසුරාදා</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-row">
+                            <span class="info-icon">📚</span>
+                            <span class="info-label">විෂය:</span> ඉතිහාසය
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">📅</span>
+                            <span class="info-label">දිනය:</span> සෙනසුරාදා
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">⏰</span>
+                            <span class="info-label">වේලාව:</span> ප.ව 4.00 - 6.00
+                        </div>
+                        <div class="price-tag">දිනකට පන්ති ගාස්තුව: <span>රු. 300</span></div>
+                    </div>
+                </div>
+
+                <div class="class-card" data-grade="grade10">
+                    <div class="card-header">
+                        <h3>10 ශ්‍රේණිය</h3>
+                        <span class="day-badge">ඉරිදා</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-row">
+                            <span class="info-icon">📚</span>
+                            <span class="info-label">විෂය:</span> ඉතිහාසය (සා/පෙළ)
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">📅</span>
+                            <span class="info-label">දිනය:</span> ඉරිදා
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">⏰</span>
+                            <span class="info-label">වේලාව:</span> ප.ව 1.00 - 3.00
+                        </div>
+                        <div class="price-tag">දිනකට පන්ති ගාස්තුව: <span>රු. 400</span></div>
+                    </div>
+                </div>
+
+                <div class="class-card" data-grade="grade11">
+                    <div class="card-header">
+                        <h3>11 ශ්‍රේණිය</h3>
+                        <span class="day-badge">ඉරිදා</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-row">
+                            <span class="info-icon">📚</span>
+                            <span class="info-label">විෂය:</span> ඉතිහාසය (සා/පෙළ)
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">📅</span>
+                            <span class="info-label">දිනය:</span> ඉරිදා
+                        </div>
+                        <div class="info-row">
+                            <span class="info-icon">⏰</span>
+                            <span class="info-label">වේලාව:</span> ප.ව 4.00 - 6.00
+                        </div>
+                        <div class="price-tag">දිනකට පන්ති ගාස්තුව: <span>රු. 400</span></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="whatsapp-section">
+                <h3>2027 නව පන්ති සඳහා ලියාපදිංචි වන්න</h3>
+                <p>
+                    දරුවන් සම්බන්ධ කරගැනීම සඳහා දරුවාගේ <strong>නම</strong> සහ <strong>ශ්‍රේණිය</strong> සමග 
+                    <strong>0761279238</strong> යන දුරකථන අංකයට WhatsApp පණිවිඩයක් යොමු කරන්න.
+                </p>
+                <a class="whatsapp-btn" href="https://wa.me/94761279238?text=ආයුබෝවන්!%202027%20ඉතිහාසය%20පන්තියට%20සම්බන්ධ%20වීමට%20කැමැත්තෙමි." target="_blank">
+                    <span>💬 WhatsApp පණිවිඩයක් යවන්න (076 127 9238)</span>
+                </a>
+            </div>
+
+            <div class="gallery-section">
+                <div class="section-title">
+                    <h2>අපේ උරුමය සහ අධ්‍යයනය</h2>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1588598198321-9735fd52455b?auto=format&fit=crop&w=800&q=80" alt="සීගිරිය">
+                        <div class="gallery-caption">ශ්‍රී ලාංකේය පෞරාණික උරුමය</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80" alt="සිතියම් අධ්‍යයනය">
+                        <div class="gallery-caption">නිවැරදි සිතියම් අධ්‍යයනය</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=800&q=80" alt="ඉතිහාස පොත්">
+                        <div class="gallery-caption">විධිමත් සටහන් හා පසුගිය ප්‍රශ්න පත්‍ර</div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-title">"ඉතිහාසයට උරුම වූ අනාගත රන් අකුර"</div>
+        <p style="color: #f3e5ab; margin-bottom: 8px; font-weight: 600;">වෙනුක් සස්මිත | BA.Hons (UG) University of Kelaniya</p>
+        <p>© 2027 ඉතිහාසය උපකාරක පන්ති. සියලුම හිමිකම් ඇවිරිණි.</p>
+    </footer>
+
+    <script>
+        function filterGrades(selectedGrade, clickedBtn) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            clickedBtn.classList.add('active');
+
+            const cards = document.querySelectorAll('.class-card');
+            cards.forEach(card => {
+                const priceTag = card.querySelector('.price-tag');
+                
+                if (selectedGrade === 'all') {
+                    card.style.display = 'flex';
+                    priceTag.style.display = 'none';
+                } else if (card.getAttribute('data-grade') === selectedGrade) {
+                    card.style.display = 'flex';
+                    priceTag.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
